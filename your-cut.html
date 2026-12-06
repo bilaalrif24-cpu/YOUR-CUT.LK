@@ -41,12 +41,6 @@ input,select{background:#0006;border:1px solid var(--ln);border-radius:6px;paddi
 .clip{position:absolute;top:4px;bottom:4px;border-radius:6px;overflow:hidden;white-space:nowrap;padding:4px 10px;font-size:11px;border:1px solid #fff3;user-select:none}
 .clip.video{background:linear-gradient(135deg,#5b30c4,#8b5cf6)}.clip.audio{background:linear-gradient(135deg,#0b6a96,#38bdf8)}.clip.text{background:linear-gradient(135deg,#9333ea,#e879f9)}
 .clip.sfx{background:linear-gradient(135deg,#0f8f6a,#34d399)}.clip.sel{outline:2px solid #fff;z-index:2}
-.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.cc{padding:16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--ln);backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:8px;transition:.25s}.cc:hover{box-shadow:0 0 30px #8b5cf655;transform:translateY(-2px)}
-.lg{position:relative;flex:none;width:48px;height:48px;border-radius:12px;background:#ffffff14;display:grid;place-items:center;overflow:hidden}.lg img{position:absolute;inset:8px;width:32px;height:32px;object-fit:contain}.lg b{color:var(--c);font-size:22px}
-.st{align-self:flex-start;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:700}.st.connected{background:#16a34a33;color:#86efac}.st.error{background:#dc262633;color:#fca5a5}.st.not_configured{background:#d9770633;color:#fcd34d}.st.untested,.st.disconnected{background:#ffffff1a;color:#cbd5e1}
-.cc .help{font-size:11px;color:#fcd34d;background:#0005;padding:8px;border-radius:8px}.cc .btns{display:flex;gap:6px;flex-wrap:wrap}.cc button.pr{box-shadow:0 0 16px #8b5cf688}.cc code,.help code{background:#0006;padding:1px 4px;border-radius:4px}
-.aso{white-space:pre-wrap;margin-top:8px;font-size:12px}
 .pb{flex:1;display:flex;gap:6px;max-width:680px}.pb input{flex:1;border-color:#8b5cf666;background:linear-gradient(90deg,#8b5cf61f,#38bdf81f)}
 #lc label.r{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;color:var(--mu)}
 .t2{display:block;margin:10px 0 4px;color:var(--pu);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
@@ -64,7 +58,7 @@ input,select{background:#0006;border:1px solid var(--ln);border-radius:6px;paddi
 <div id="gate"><div><svg width="64" height="64" viewBox="0 0 64 64"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#gg)"/><path d="M24 18l22 14-22 14z" fill="#fff"/></svg><h1>Desktop required</h1><p>YOUR CUT is a professional desktop editor. Open it on a Windows, macOS or Linux computer with a window at least 1200×560 px. Editing is disabled on phones and tablets.</p><p style="margin-top:14px">NEO.LK</p></div></div>
 <div id="app" hidden>
 <header class="top"><div class="logo"><svg width="26" height="26" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="url(#gg)"/><path d="M24 18l22 14-22 14z" fill="#fff"/></svg>YOUR CUT <small>by NEO.LK</small></div>
-<input id="pn" value="Untitled project" style="width:150px"><div class="pb"><input id="pr" placeholder="✨ Tell Claude what to edit: “add dramatic sfx, zoom into the first clip, add a title”"><button class="pr" data-top="prompt">Run</button></div><span class="sp"></span><button data-top="ai" id="aipill">🔌 AI Connections</button><button data-top="save">Save</button><button data-top="open">Open</button><button class="pr" data-top="export">Export</button></header>
+<input id="pn" value="Untitled project" style="width:150px"><div class="pb"><input id="pr" placeholder="✨ Edit your timeline: “add fade in”, “zoom into selected clip”, “create NEO.LK intro”"><button class="pr" data-top="prompt">Run</button></div><span class="sp"></span><button data-top="key">🤖 AI Setup</button><button data-top="save">Save</button><button data-top="open">Open</button><button class="pr" data-top="export">Export</button></header>
 <main><aside class="panel"><nav id="tabs"></nav><div id="lc"></div></aside>
 <section class="mid"><div class="mon"><div id="wrap"><canvas id="cv"></canvas><div id="bx"><i id="hs"></i></div></div></div>
 <div class="tp"><button data-a="fb" title="Frame back (←)">⏮</button><button id="pp" data-a="play" class="pr" style="width:44px">▶</button><button data-a="stop">■</button><button data-a="ff" title="Frame forward (→)">⏭</button><span id="tcd">00:00.00</span>
@@ -195,10 +189,10 @@ const PRE={Effects:[['Black & white',{gray:100}],['Sepia',{sepia:80}],['Blur',{b
  Transitions:[['Fade in 0.5s',{fi:.5}],['Fade in 1s',{fi:1}],['Fade out 0.5s',{fo:.5}],['Fade out 1s',{fo:1}],['Remove fades',{fi:0,fo:0}]]};
 const TP=[['Title',{size:130,anim:'fade'}],['Lower third',{size:56,y:34,anim:'slide'}],['Subtitle',{size:44,y:40}]],EM=['😀','🔥','❤️','⭐','👍','🎉','💥','✨','🎬','🚀','😎','🎵'];
 function renderLeft(){const t=S.tab,L=$('#lc');
- $('#tabs').innerHTML=['AI Assistant','AI SFX','Media','Audio','Text','Effects','Transitions','Stickers','Templates'].map(x=>`<button class="${x===t?'on':''}" data-tab="${x}">${x}</button>`).join('');
+ $('#tabs').innerHTML=['AI SFX','Media','Audio','Text','Effects','Transitions','Stickers','Templates'].map(x=>`<button class="${x===t?'on':''}" data-tab="${x}">${x}</button>`).join('');
  if(t==='Media'||t==='Audio'){const ms=Object.values(S.media).filter(m=>!m.sfx&&(t==='Media'||m.t==='audio'));
   L.innerHTML=`<button class="pr" data-do="imp">＋ Import files</button><p class="mu">${t==='Audio'?'No bundled audio library — import your own audio files. ':''}Drop files here, drag items onto the timeline, or double-click to add at the playhead.</p>`+ms.map(m=>`<div class="mi" draggable="true" data-id="${m.id}">${{video:'🎞',audio:'🎵',image:'🖼'}[m.t]}<span>${esc(m.name)}</span><small>${m.t==='image'?'img':fmt(m.dur).slice(0,5)}</small></div>`).join('')}
- else if(t==='AI Assistant')L.innerHTML=asstPanel();else if(t==='AI SFX')L.innerHTML=sfxPanel();else if(t==='Text')L.innerHTML='<input id="tx" placeholder="Your text / subtitle" style="width:100%"><button class="pr" data-do="addtext">Add text at playhead</button><p class="mu">Edit text, size, colour and animation in the right panel. SRT import: not implemented yet.</p>';
+ else if(t==='AI SFX')L.innerHTML=sfxPanel();else if(t==='Text')L.innerHTML='<input id="tx" placeholder="Your text / subtitle" style="width:100%"><button class="pr" data-do="addtext">Add text at playhead</button><p class="mu">Edit text, size, colour and animation in the right panel. SRT import: not implemented yet.</p>';
  else if(PRE[t])L.innerHTML='<p class="mu">Applies to the selected clip.</p>'+PRE[t].map((p,i)=>`<button data-pre="${t}:${i}">${p[0]}</button>`).join('');
  else if(t==='Stickers')L.innerHTML=EM.map(e=>`<button data-st="${e}" style="font-size:22px">${e}</button>`).join('');
  else L.innerHTML=TP.map((p,i)=>`<button data-tp="${i}">${p[0]}</button>`).join('')}
@@ -347,15 +341,15 @@ async function sfxAction(a){try{
  else if(a.startsWith('add:')){const t=a.slice(4),m=await sfxMedia(t,S.style),c=newClip({kind:'audio',track:'S1',media:m.id,name:SFXN[t],start:S.t,in:0,dur:m.dur,vol:70,fi:.01,fo:Math.min(.25,m.dur*.4),sfx:{type:t,style:S.style,ev:S.t,auto:false,o:null}});S.clips.push(c);S.sel=c.id;commit()}
  else if(a.startsWith('imp:')){addMedia(a.slice(4),S.t,'S1');const c=getC(S.sel);c.sfx={type:'custom',style:'user',ev:c.start,auto:false,o:null};commit()}
 }catch(e){S.stat='SFX error: '+e.message;sfxStat()}}
-/* ---------- PROMPT BAR (rule-based command interpreter, not an LLM) ---------- */
-function ruleBrain(q){q=(q||'').trim();if(!q)return;const s=q.toLowerCase(),done=[];const c=getC(S.sel),vc=()=>c&&c.kind!=='audio'&&c.kind!=='text'?c:(toast('Select a video clip first'),null);
+/* ---------- PROMPT BAR: local commands + multi-provider AI editing brain ---------- */
+function ruleBrain(q){q=(q||'').trim();if(!q)return false;const s=q.toLowerCase(),done=[];const c=getC(S.sel),vc=()=>c&&c.kind!=='audio'&&c.kind!=='text'?c:(toast('Select a video clip first'),null);
  const st=Object.keys(STY).find(k=>s.includes(k));if(st)S.style=st;
  if(/smart|key moments|only important/.test(s))S.mode='smart';if(/\b(low|subtle|light)\b/.test(s))S.inten='low';if(/\b(high|heavy|intense|strong)\b/.test(s))S.inten='high';
  if(/sfx|sound effect|sound design|whoosh/.test(s)){if(/remove|clear|delete/.test(s)){rmSFX(false);commit();done.push('SFX removed')}else{S.tab='AI SFX';renderLeft();sfxAction('auto');done.push(`Auto SFX running (${S.mode}, ${S.inten}, ${S.style})`)}}
  else{let m;
   if(/\bundo\b/.test(s)){undo(-1);done.push('undo')}else if(/\bredo\b/.test(s)){undo(1);done.push('redo')}
   if(/\bsplit\b|cut at/.test(s)){const t=s.match(/(\d+(?:\.\d+)?)\s*s/),x=c||S.clips.find(k=>!k.sfx&&S.t>=k.start&&S.t<k.start+k.dur);if(x){split(x,t?+t[1]:S.t);commit();done.push('split')}}
-  if((m=q.match(/(?:add\s+)?(?:text|title|caption)\s+["“']?(.+?)["”']?$/i))){addText(m[1],{});done.push('text added')}
+  if((m=q.match(/(?:add|insert|create)\s+(?:a\s+)?(?:text|title|caption)\s*[:\-]?\s+["“']?(.+?)\s*["”']?$/i))){addText(m[1],{});done.push('text added')}
   if((m=s.match(/speed(?: up| to)?\s*(\d+(?:\.\d+)?)/))&&c&&c.kind!=='text'){const v=Math.min(4,Math.max(.25,+m[1]));c.dur=c.dur*c.spd/v;c.spd=v;commit();done.push('speed '+v+'×')}
   if(/fade[- ]?in/.test(s)&&c){c.fi=1;commit();done.push('fade in')}if(/fade[- ]?out/.test(s)&&c){c.fo=1;commit();done.push('fade out')}
   const P={'black and white':{gray:100},grayscale:{gray:100},sepia:{sepia:80},vivid:{sa:160,co:115},blur:{blur:6}};for(const k in P)if(s.includes(k)&&c&&c.kind!=='audio'){Object.assign(c,P[k]);commit();done.push(k)}
@@ -364,23 +358,55 @@ function ruleBrain(q){q=(q||'').trim();if(!q)return;const s=q.toLowerCase(),done
   if(/auto camera|track (the )?subject/.test(s)&&vc()){autoCam(c);done.push('analyzing footage for auto camera')}
   if(/export|render/.test(s)){expDlg();done.push('export dialog')}
   if(/(delete|remove) (the )?(selected|clip)/.test(s)&&c){del();done.push('deleted')}}
- toast(done.length?done.join(' · '):'Not understood. Try: "add cinematic sfx high", "split at 5s", "zoom in", "add text Hello", "speed 2x", "black and white", "fade in", "export". (Rule-based commands, no LLM connected.)')}
-/* ---------- CLAUDE BRAIN (prompt bar -> Anthropic API -> editing actions) ---------- */
-const SYS=`You are the editing brain of YOUR CUT, a browser video editor. The user gives a request plus a JSON summary of the timeline (tracks: V1/V2 video, T1 text, A1/A2 audio, S1 SFX; times in seconds). Reply with ONLY a JSON object: {"say":"one short sentence","actions":[...]}. Allowed actions (clip = clip id, defaults to the selected clip):
+ if(done.length){toast(done.join(' · '));return true}return false}
+const KEYN='yc_key',MODN='yc_model',PROVN='yc_provider';
+const lsg=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const AI_PROVIDERS={
+ openai:{label:'ChatGPT / OpenAI API',endpoint:'https://api.openai.com/v1/chat/completions',model:'gpt-4.1-mini',key:'yc_key_openai'},
+ claude:{label:'Claude API',endpoint:'https://api.anthropic.com/v1/messages',model:'claude-sonnet-4-5',key:'yc_key_claude'},
+ kimi:{label:'Kimi API',endpoint:'https://api.moonshot.ai/v1/chat/completions',model:'kimi-k2-0905',key:'yc_key_kimi'}
+};
+function activeProvider(){return AI_PROVIDERS[lsg(PROVN)||'claude']?lsg(PROVN)||'claude':'claude'}
+function providerKey(id){return lsg(AI_PROVIDERS[id].key)||(id==='claude'?lsg(KEYN):'')}
+function providerModel(id){return lsg('yc_model_'+id)||(id==='claude'?lsg(MODN):'')||AI_PROVIDERS[id].model}
+function keyDlg(){const id=activeProvider(),cfg=AI_PROVIDERS[id];modal(`<h3>Connect an AI provider</h3><p class="mu">Choose an API provider, then add its API key. A normal ChatGPT, Claude or Kimi subscription login is not the same as API access; this editor uses provider API keys.</p><label style="display:grid;gap:5px">AI provider<select id="ap" style="width:100%"><option value="openai" ${id==='openai'?'selected':''}>ChatGPT / OpenAI</option><option value="claude" ${id==='claude'?'selected':''}>Claude</option><option value="kimi" ${id==='kimi'?'selected':''}>Kimi</option></select></label><label style="display:grid;gap:5px">API key<input id="ak" type="password" autocomplete="off" value="${esc(providerKey(id))}" placeholder="Paste provider API key" style="width:100%"></label><label style="display:grid;gap:5px">Model<input id="am" value="${esc(providerModel(id))}" style="width:100%"></label><p class="mu" style="margin:8px 0">Keys are stored in this browser only. This single-file app sends the selected key directly to the provider API. Do not use this on a shared/public computer.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button data-x="1">Cancel</button><button class="pr" data-do="savekey">Save connection</button></div>`)}
+const SYS=`You are YOUR CUT, a capable video-editing assistant operating an existing browser-based non-linear video editor. The user may provide a long, multi-step natural-language prompt. Understand the complete request, resolve dependencies, and return a single JSON object only: {"say":"short clear result","actions":[...]}. Never return markdown, code, commentary outside JSON, or repeat the user's prompt as an answer.
+CRITICAL INTENT RULES:
+- The user's prompt is an instruction to EDIT THE TIMELINE, not text to place on the video.
+- NEVER create a text/title clip from the user's whole prompt, a brand name, a project name, or a phrase unless the user explicitly asks to add/insert/create a visible text, title, caption, or subtitle and clearly supplies the exact words to display.
+- If the user enters only a name/phrase such as NEO.LK, do not add it as overlay text. Explain briefly that no editing action was specified and ask what they want changed.
+- Do not output generic placeholder text such as "Your Text" or "YOUR TEXT". Never create a fragment copied from the end or middle of the user's instruction (for example, "or logos.").
+- For every text action, the exact text value MUST appear verbatim in the user's request, preferably inside quotation marks. If the exact words are not present, do not create a text action.
+- Do not claim to have changed the editor interface, source code, website features, canvas UI, or app itself. This prompt bar can only perform the timeline actions listed below. If asked to build/modify software features, explain that this prompt bar cannot edit the app's source code.
+- For a long request, process all requested timeline changes and produce multiple actions in the correct order. If some steps cannot be represented by the allowed actions, do the supported steps and mention unsupported steps in say.
+- Never invent media, clips, names, timestamps, or content not present in the timeline or request. Use the selected clip when appropriate; otherwise choose the most relevant existing clip by track/name and explain ambiguity.
+Timeline context follows. Tracks: V1/V2 video, T1 text, A1/A2 audio, S1 SFX. All times are seconds.
+Allowed action objects (clip may be omitted to use selected clip):
 {"type":"sfx_auto","mode":"auto|smart","intensity":"low|medium|high","style":"cinematic|gaming|professional|minimal|dramatic"}
-{"type":"sfx_clear"} {"type":"split","clip":id,"t":sec} {"type":"delete","clip":id} {"type":"text","text":"..","start":sec,"dur":sec,"y":-40..40,"size":40..200,"anim":"none|fade|slide"}
-{"type":"speed","clip":id,"value":0.25..4} {"type":"fade","clip":id,"in":sec,"out":sec} {"type":"filter","clip":id,"preset":"gray|sepia|vivid|blur|reset"}
-{"type":"zoom","clip":id,"from":1,"to":1.6} {"type":"pan","clip":id,"dir":"left|right"} {"type":"auto_camera","clip":id} {"type":"move","clip":id,"start":sec}
-{"type":"trim","clip":id,"dur":sec} {"type":"volume","clip":id,"value":0..100} {"type":"seek","t":sec} {"type":"undo"} {"type":"redo"} {"type":"export"}
-Use only these actions. If the request cannot be done with them, return no actions and explain in "say".`;
-const ctxJson=()=>JSON.stringify({playhead:+S.t.toFixed(2),duration:+end().toFixed(2),selected:S.sel,sfx:{mode:S.mode,intensity:S.inten,style:S.style},clips:S.clips.slice(0,80).map(c=>({id:c.id,track:c.track,kind:c.kind,name:c.name,start:+c.start.toFixed(2),dur:+c.dur.toFixed(2),speed:c.spd,...(c.text?{text:c.text}:{}),...(c.sfx?{sfx:c.sfx.type}:{})}))});
+{"type":"sfx_clear"} {"type":"split","clip":"clip-id","t":5} {"type":"delete","clip":"clip-id"}
+{"type":"text","text":"EXACT USER-PROVIDED WORDS","start":0,"dur":3,"y":0,"size":80,"anim":"none|fade|slide"}
+{"type":"speed","clip":"clip-id","value":1.5} {"type":"fade","clip":"clip-id","in":0.5,"out":0.5}
+{"type":"filter","clip":"clip-id","preset":"gray|sepia|vivid|blur|reset"}
+{"type":"zoom","clip":"clip-id","from":1,"to":1.6} {"type":"pan","clip":"clip-id","dir":"left|right"}
+{"type":"auto_camera","clip":"clip-id"} {"type":"move","clip":"clip-id","start":2}
+{"type":"trim","clip":"clip-id","dur":5} {"type":"volume","clip":"clip-id","value":70}
+{"type":"seek","t":5} {"type":"undo"} {"type":"redo"} {"type":"export"}
+Return at most 30 valid actions. Use only these actions. If no safe/relevant action applies, return an empty actions array and explain in say.`;
+const ctxJson=()=>JSON.stringify({playhead:+S.t.toFixed(2),duration:+end().toFixed(2),selected:S.sel,sfx:{mode:S.mode,intensity:S.inten,style:S.style},clips:S.clips.slice(0,100).map(c=>({id:c.id,track:c.track,kind:c.kind,name:c.name,start:+c.start.toFixed(2),dur:+c.dur.toFixed(2),speed:c.spd,...(c.text?{text:c.text}:{}),...(c.sfx?{sfx:c.sfx.type}:{})}))});
+async function askProvider(id,key,model,q){const cfg=AI_PROVIDERS[id],userText='CURRENT TIMELINE (JSON):\n'+ctxJson()+'\n\nUSER REQUEST (follow all applicable steps):\n'+q;
+ let r,j;
+ if(id==='claude'){
+  r=await fetch(cfg.endpoint,{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:3500,system:SYS,messages:[{role:'user',content:userText}]})});j=await r.json();if(!r.ok)throw new Error(j.error?.message||('HTTP '+r.status));return (j.content||[]).map(x=>x.text||'').join('');
+ }
+ r=await fetch(cfg.endpoint,{method:'POST',headers:{'content-type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model,temperature:.1,max_tokens:3500,response_format:{type:'json_object'},messages:[{role:'system',content:SYS},{role:'user',content:userText}]})});j=await r.json();if(!r.ok)throw new Error(j.error?.message||('HTTP '+r.status));return j.choices?.[0]?.message?.content||'';
+}
 async function execAct(a){const c=getC(a.clip)||getC(S.sel),vid=c&&c.kind!=='audio'&&c.kind!=='text';
  switch(a.type){
  case'sfx_auto':if(a.mode)S.mode=a.mode;if(a.intensity)S.inten=a.intensity;if(a.style&&STY[a.style])S.style=a.style;S.tab='AI SFX';renderLeft();await sfxAction('auto');break;
  case'sfx_clear':rmSFX(false);break;
  case'split':{const x=c||S.clips.find(k=>!k.sfx&&S.t>=k.start&&S.t<k.start+k.dur);if(x)split(x,a.t??S.t);break}
  case'delete':if(c){S.clips=S.clips.filter(k=>k.id!==c.id);S.sel=null}break;
- case'text':addText(a.text||'Text',{start:a.start??S.t,dur:a.dur||3,y:a.y??0,size:a.size||80,anim:a.anim||'none'});break;
+ case'text':if(typeof a.text==='string'&&a.text.trim())addText(a.text.trim(),{start:a.start??S.t,dur:a.dur||3,y:a.y??0,size:a.size||80,anim:a.anim||'none'});break;
  case'speed':if(c&&c.kind!=='text'){const v=Math.min(4,Math.max(.25,+a.value||1));c.dur=c.dur*c.spd/v;c.spd=v}break;
  case'fade':if(c){if(a.in!=null)c.fi=+a.in;if(a.out!=null)c.fo=+a.out}break;
  case'filter':if(c&&c.kind!=='audio'){const P={gray:{gray:100},sepia:{sepia:80},vivid:{sa:160,co:115},blur:{blur:6},reset:{gray:0,sepia:0,blur:0,sa:100,co:100,br:100,hu:0}}[a.preset];if(P)Object.assign(c,P)}break;
@@ -390,56 +416,56 @@ async function execAct(a){const c=getC(a.clip)||getC(S.sel),vid=c&&c.kind!=='aud
  case'move':if(c&&a.start!=null)c.start=Math.max(0,+a.start);break;
  case'trim':if(c&&a.dur)c.dur=Math.max(.1,+a.dur);break;
  case'volume':if(c&&c.kind!=='text')c.vol=Math.min(100,Math.max(0,+a.value));break;
- case'seek':seek(+a.t||0);break;case'undo':undo(-1);break;case'redo':undo(1);break;case'export':expDlg();break}}
-/* ---------- MULTI-AI CONNECTIONS (API keys live ONLY on the server; the browser never sees them) ---------- */
-const PV={openai:{name:'ChatGPT / OpenAI',sub:'OpenAI API',mono:'O',c:'#10a37f'},claude:{name:'Claude AI',sub:'Anthropic Claude API',mono:'C',c:'#d97757'},kimi:{name:'Kimi AI',sub:'Moonshot AI Kimi API',mono:'K',c:'#8b9bff'}};
-const ST_LBL={connected:'Connected',disconnected:'Disconnected',error:'Error',not_configured:'Not configured',untested:'Not verified'};
-const AI={list:null,err:'',busy:{},out:'',brain:(()=>{try{return localStorage.getItem('yc_brain')||''}catch(e){return''}})()};
-async function api(p,o){const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);try{const r=await fetch(p,Object.assign({headers:{'content-type':'application/json'},signal:c.signal},o)),j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'HTTP '+r.status);return j}finally{clearTimeout(t)}}
-function pill(){const b=$('#aipill');if(!b)return;const p=AI.list&&AI.list.find(x=>x.id===AI.brain&&x.status==='connected');b.textContent=p?'🔌 AI: '+PV[p.id].name.split(' ')[0]+' ✓':'🔌 AI Connections';b.classList.toggle('pr',!!p)}
-async function loadProv(){try{AI.list=(await api('/api/providers')).providers;AI.err=''}catch(e){AI.list=null;AI.err=location.protocol==='file:'?'This page was opened as a file. Start the YOUR CUT server (node server.js) and open http://127.0.0.1:8787 — nothing is connected.':'The YOUR CUT backend is not reachable ('+e.message+'). AI connections need the local server (node server.js); the hosted preview has none, so nothing is connected.'}pill();if($('#cn'))connRender();if(S.tab==='AI Assistant')renderLeft()}
-function connRender(){const el=$('#cn');if(!el)return;
- const note='<p class="mu" style="margin-bottom:12px">Signing in to chatgpt.com, claude.ai or kimi.com does <b>not</b> give an app API access. YOUR CUT uses each provider’s official API with a key stored in the <b>server’s</b> <code>.env</code> file — never typed into, stored by, or sent to this page. “Connect” verifies that key with a live call to the provider.</p>';
- if(!AI.list){el.innerHTML=note+`<div class="cc"><span class="st error">Backend unreachable</span><p>${esc(AI.err)}</p><button data-conn="refresh">Retry</button></div>`;return}
- el.innerHTML=note+'<div class="cg">'+AI.list.map(p=>{const v=PV[p.id],s=p.status,b=AI.busy[p.id],dis=b?'disabled':'',
-  detail=s==='connected'?`Verified ${new Date(p.checkedAt).toLocaleTimeString()} · model ${esc(p.model)}`:s==='error'?esc(p.error||'Verification failed'):s==='not_configured'?'No API key found on the server.':s==='disconnected'?'Disconnected — key stays on the server but is not used.':'Key found on the server, not verified yet.';
-  return `<div class="cc"><div style="display:flex;gap:12px;align-items:center"><div class="lg" style="--c:${v.c}"><img src="assets/logos/${p.id}.svg" alt=""><b>${v.mono}</b></div><div><h3 style="margin:0">${v.name}</h3><small class="mu">${v.sub}</small></div></div>
-  <span class="st ${s}">${b?'Working…':ST_LBL[s]}</span><p class="mu">${detail}</p>
-  ${s==='not_configured'?`<div class="help">Add <code>${esc(p.envVar)}=your-key</code> to the server’s <code>.env</code> file (see <code>.env.example</code>), restart the server, then press Connect.</div>`:''}
-  <div class="btns">${s==='connected'||s==='error'?`<button class="pr" data-conn="reconnect" data-id="${p.id}" ${dis}>Reconnect</button>`:`<button class="pr" data-conn="connect" data-id="${p.id}" ${dis}>Connect Account</button>`}${s==='connected'||s==='error'||s==='untested'?`<button data-conn="disconnect" data-id="${p.id}" ${dis}>Disconnect</button>`:''}</div>
-  <label class="r" style="color:${s==='connected'?'inherit':'var(--mu)'}"><span>Use as YOUR CUT brain</span><input type="radio" name="brain" data-brain="${p.id}" ${AI.brain===p.id&&s==='connected'?'checked':''} ${s==='connected'?'':'disabled'}></label></div>`}).join('')+'</div>';
- el.querySelectorAll('.lg img').forEach(i=>{i.onerror=()=>i.remove();i.onload=()=>{i.nextElementSibling.style.display='none'}})}
-function connDlg(){modal('<h3>AI Connections</h3><div id="cn"></div>');$('#dlg .box').style.width='min(1020px,94vw)';connRender();loadProv()}
-async function connAct(a,id){if(a==='refresh')return loadProv();AI.busy[id]=1;connRender();
- try{await api('/api/providers/'+id+'/'+a,{method:'POST'})}catch(e){toast(e.message)}
- delete AI.busy[id];await loadProv();const p=AI.list&&AI.list.find(x=>x.id===id);if(p){if(p.status==='connected'){toast(PV[id].name+' connected');if(!AI.brain||!AI.list.some(x=>x.id===AI.brain&&x.status==='connected'))setBrain(id)}else if(p.status==='error')toast(PV[id].name+': '+p.error)}}
-function setBrain(id){const p=AI.list&&AI.list.find(x=>x.id===id);if(!p||p.status!=='connected')return toast('That provider is not connected');AI.brain=id;try{localStorage.setItem('yc_brain',id)}catch(e){}pill();if($('#cn'))connRender();toast('YOUR CUT brain: '+PV[id].name)}
-async function askBrain(system,user){const p=AI.list&&AI.list.find(x=>x.id===AI.brain&&x.status==='connected');if(!p)throw new Error('No connected AI selected — open 🔌 AI Connections');return(await api('/api/chat',{method:'POST',body:JSON.stringify({provider:p.id,system,messages:[{role:'user',content:user}]})})).text}
-async function runPrompt(q){q=(q||'').trim();if(!q)return;const ok=AI.list&&AI.list.some(x=>x.id===AI.brain&&x.status==='connected');
- if(!ok){toast('No AI connected — using basic keyword commands. Open 🔌 AI Connections to link one.');return ruleBrain(q)}
- const b=document.querySelector('[data-top=prompt]');b.textContent='…';
- try{const t=await askBrain(SYS,'Timeline:\n'+ctxJson()+'\n\nRequest: '+q),p=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));for(const a of p.actions||[])await execAct(a);commit();toast('🧠 '+(p.say||'Done'))}
- catch(e){toast('AI error: '+e.message+' — using keyword commands instead');ruleBrain(q)}finally{b.textContent='Run'}}
-const ASK={edit:'Give 5 concrete editing suggestions for this timeline.',text:'Write 3 options of on-screen text (heading, subtitle, tagline) that suit this timeline.',font:'Recommend 3 font pairings (name and why) for the titles. Prefer fonts available on most computers.',sfx:'Recommend sound effects and where to place them. Choose from: whoosh, zoom whoosh, motion whoosh, swipe, soft pop, cinematic impact, digital glitch, slow-mo sweep, cinematic outro.',music:'Suggest music mood, genre and BPM for this video. Do not name copyrighted tracks; suggest searching royalty-free libraries.',flow:'Suggest the next steps of the editing workflow in YOUR CUT for this project.',idea:'Give 5 creative ideas to make this video stand out.'};
-function asstPanel(){const p=AI.list&&AI.list.find(x=>x.id===AI.brain&&x.status==='connected');
- return `<p class="mu"><b style="color:#c084fc">Brain:</b> ${p?esc(PV[p.id].name)+' (connected)':'none connected — open 🔌 AI Connections'}</p><textarea id="asq" style="width:100%;height:70px" placeholder="Ask for editing help or ideas…"></textarea><button class="pr" data-asst="ask" style="width:100%;margin:6px 0">Ask</button>
- <div>${[['edit','Edit tips'],['text','Text ideas'],['font','Fonts'],['sfx','SFX'],['music','Music'],['flow','Workflow'],['idea','Ideas']].map(a=>`<button data-asst="${a[0]}">${a[1]}</button>`).join('')}</div><div class="aso" id="aso">${esc(AI.out)}</div>`}
-async function asstRun(k){const o=$('#aso'),q=k==='ask'?($('#asq')||{}).value:ASK[k];if(!q||!q.trim())return;o.textContent='Thinking…';
- try{AI.out=await askBrain('You are the creative assistant of YOUR CUT, a browser video editor. Answer concisely in plain text (max 180 words). You only know the timeline summary provided; you cannot see the video.','Timeline:\n'+ctxJson()+'\n\n'+q)}catch(e){AI.out='⚠ '+e.message}o.textContent=AI.out}
+ case'seek':seek(+a.t||0);break;case'undo':undo(-1);break;case'redo':undo(1);break;case'export':expDlg();break;
+ }}
+function buildBrandIntro(q){
+ const s=(q||'').trim();
+ if(!/\b(intro|introduction|brand reveal|logo reveal)\b/i.test(s)||!/(create|make|build|generate|design|produce)/i.test(s))return false;
+ const brand=(s.match(/\b[A-Z][A-Z0-9]*(?:\.[A-Z0-9]+)+\b/)||s.match(/\bNEO\.LK\b/i)||[])[0]||'NEO.LK';
+ const start=end();addText(brand,{start,dur:4.5,size:150,color:'#39ff78',anim:'fade',name:brand+' — Brand Reveal'});
+ const titleId=S.sel;addText('INNOVATE. CONNECT. GROW.',{start:start+3.2,dur:4.5,size:42,color:'#ffffff',y:23,anim:'slide',name:'Brand Tagline'});
+ S.sel=titleId;S.t=start;commit();seek(start);
+ toast('Created a 7.7-second editable brand intro. Import your logo, footage and music to complete the video.');
+ return true;
+}
+function textWasExplicitlyRequested(text,q){
+ const value=String(text||'').trim();if(!value||value.length>180)return false;
+ const norm=x=>String(x||'').toLocaleLowerCase().replace(/[“”]/g,'"').replace(/[’]/g,"'").replace(/\s+/g,' ').trim();
+ const nq=norm(q),nv=norm(value);
+ if(nq.includes(nv))return true;
+ const quoted=[...String(q).matchAll(/["“']([^"”']{1,180})["”']/g)].map(m=>norm(m[1]));
+ return quoted.includes(nv);
+}
+async function runPrompt(q){q=(q||'').trim();if(!q)return;const b=document.querySelector('[data-top=prompt]');const old=b.textContent;b.textContent='…';b.disabled=true;
+ try{
+  if(buildBrandIntro(q))return;
+  const provider=activeProvider(),key=providerKey(provider),model=providerModel(provider);
+  if(!key){if(ruleBrain(q))return;toast('Connect an AI API key in AI Setup to understand longer or custom prompts.');keyDlg();return}
+  if(q.length>12000)throw new Error('Prompt is too long. Please keep it under 12,000 characters.');
+  const raw=await askProvider(provider,key,model,q);const t=raw.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');const p=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+  if(!p||!Array.isArray(p.actions))throw new Error('AI returned an invalid action plan. Please try again.');
+  const allowed=new Set(['sfx_auto','sfx_clear','split','delete','text','speed','fade','filter','zoom','pan','auto_camera','move','trim','volume','seek','undo','redo','export']);
+  const explicitTextIntent=/(add|insert|create|put|place|show|display|overlay|write)\s+(?:the\s+)?(?:text|title|caption|subtitle)\b|(?:text|title|caption|subtitle)\s+(?:saying|reading|:)/i.test(q);
+  const actions=p.actions.filter(a=>a&&allowed.has(a.type)&&(a.type!=='text'||(explicitTextIntent&&textWasExplicitlyRequested(a.text,q)))).slice(0,30);
+  for(const a of actions)await execAct(a);if(actions.length)commit();
+  toast((actions.length?`✓ Applied ${actions.length} edit${actions.length===1?'':'s'}. `:'')+(p.say|| (actions.length?'Done.':'No timeline changes were made.')));
+ }catch(e){toast('AI request failed: '+e.message+'. Check your provider, model and API key in AI Setup.');}
+ finally{b.textContent=old;b.disabled=false}}
 /* ---------- init ---------- */
 const TL_TOOLS=[['select','➤','V','Selection'],['razor','✂','C','Razor'],['trim','⇤⇥','T','Trim'],['move','✥','M','Move'],['hand','✋','H','Hand'],['zoom','🔍','Z','Zoom']];
 function setTool(t){S.tool=t;$('#tl').className='t-'+t;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===t));$('#at').textContent=TL_TOOLS.find(x=>x[0]===t)[3]}
 let started=false;
 function start(){started=true;
  $('#tb').innerHTML=TL_TOOLS.map(t=>`<button data-tool="${t[0]}" title="${t[3]} (${t[2]})">${t[1]}</button>`).join('')+`<span class="mu">Active: <b id="at" style="color:var(--bl)"></b></span><span style="width:10px"></span><button data-a="split" title="Split at playhead (S)">Split</button><button data-a="del" title="Delete">Delete</button><button data-a="undo">↶ Undo</button><button data-a="redo">↷ Redo</button><span class="sp"></span><span class="mu">Zoom</span><input id="zs" type="range" min="10" max="300" value="60" style="width:130px;accent-color:#8b5cf6">`;
- setRatio(16/9);renderLeft();renderTL();renderInsp();setTool('select');loadProv();$('#dlg').onchange=e=>{if(e.target.dataset.brain)setBrain(e.target.dataset.brain)};requestAnimationFrame(loop);
+ setRatio(16/9);renderLeft();renderTL();renderInsp();setTool('select');requestAnimationFrame(loop);
  document.body.addEventListener('click',e=>{const b=e.target.closest('button,[data-x]');if(!b)return;const d=b.dataset;
   if(d.tool)setTool(d.tool);if(d.tab){S.tab=d.tab;renderLeft()}if(d.top==='save')save();if(d.top==='open')openDlg();if(d.top==='export')expDlg();if(d.load)load(d.load);if('x'in d)closeDlg();
   if(d.do==='imp')$('#fi').click();if(d.do==='addtext')addText($('#tx').value||'Text',{});if(d.do==='queue')queueJob();
   if(d.pre){const[g,i]=d.pre.split(':'),c=getC(S.sel);if(!c||c.kind==='audio')return toast('Select a video or text clip first');Object.assign(c,PRE[g][i][1]);commit()}
   if(d.st)addText(d.st,{size:220,name:d.st});if(d.tp){const p=TP[+d.tp];addText(p[0],p[1])}
   if(d.a==='play')play();if(d.a==='stop'){S.playing=false;seek(0)}if(d.a==='fb')seek(S.t-1/30);if(d.a==='ff')seek(S.t+1/30);if(d.a==='fs')$('#wrap').requestFullscreen&&$('#wrap').requestFullscreen();
-  if(d.a==='split'){const c=getC(S.sel);if(c){split(c,S.t);commit()}}if(d.a==='del')del();if(d.a==='undo')undo(-1);if(d.a==='redo')undo(1);if(d.sfx)sfxAction(d.sfx);if(d.top==='prompt')runPrompt($('#pr').value);if(d.top==='ai')connDlg();if(d.conn)connAct(d.conn,d.id);if(d.asst)asstRun(d.asst)});
+  if(d.a==='split'){const c=getC(S.sel);if(c){split(c,S.t);commit()}}if(d.a==='del')del();if(d.a==='undo')undo(-1);if(d.a==='redo')undo(1);if(d.sfx)sfxAction(d.sfx);if(d.top==='prompt')runPrompt($('#pr').value);if(d.top==='key')keyDlg();if(d.do==='savekey'){const pid=$('#ap').value,cfg=AI_PROVIDERS[pid],key=$('#ak').value.trim(),model=$('#am').value.trim()||cfg.model;lss(PROVN,pid);lss(cfg.key,key);if(pid==='claude')lss(KEYN,key);lss('yc_model_'+pid,model);if(pid==='claude')lss(MODN,model);closeDlg();toast(key?'AI provider settings saved':'Provider selected — add an API key to enable AI prompts')}});
+ $('#dlg').addEventListener('change',e=>{if(e.target.id==='ap'){const pid=e.target.value,cfg=AI_PROVIDERS[pid];$('#ak').value=providerKey(pid);$('#am').value=cfg.model}});
  $('#fi').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
  $('#lc').ondragstart=e=>{const m=e.target.closest('.mi');if(m)e.dataTransfer.setData('text/plain',m.dataset.id)};
  $('#lc').ondblclick=e=>{const m=e.target.closest('.mi');if(m)addMedia(m.dataset.id,S.t)};
